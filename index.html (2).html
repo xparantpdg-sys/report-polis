@@ -1,0 +1,1251 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>blueprint report polis.html</title>
+<style>
+
+</style>
+</head>
+<body>
+bash
+
+cat > /mnt/user-data/outputs/blueprint-report-polis-v5-final.html << 'HTMLEOF'
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Blueprint Report Polis – Versi Final 5.0</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@700;900&display=swap');
+
+:root {
+  --biru:    #0D2137;
+  --biru2:   #1A3A5C;
+  --biru3:   #2E6DA4;
+  --merah:   #C0392B;
+  --merah2:  #E74C3C;
+  --emas:    #D4A017;
+  --emas2:   #F5E6C0;
+  --hijau:   #1A7A4A;
+  --hijau2:  #E8F5EE;
+  --ungu:    #5B3FA0;
+  --ungu2:   #EEF0FB;
+  --abu:     #F4F6F9;
+  --abu2:    #E8ECF2;
+  --abu3:    #8A99A8;
+  --teks:    #1C2B3A;
+  --putih:   #FFFFFF;
+}
+
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'Inter',sans-serif;background:#E8EDF3;color:var(--teks);font-size:14.5px;line-height:1.75;}
+
+/* COVER */
+.cover{background:var(--biru);color:var(--putih);padding:64px 56px 52px;position:relative;overflow:hidden;}
+.cover::before{content:'';position:absolute;top:0;left:0;right:0;height:5px;background:linear-gradient(90deg,var(--merah) 0%,var(--emas) 50%,var(--biru3) 100%);}
+.cover-bg{position:absolute;right:-80px;top:-80px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(46,109,164,0.18) 0%,transparent 70%);}
+.cover-bg2{position:absolute;bottom:-60px;left:30%;width:300px;height:300px;border-radius:50%;background:radial-gradient(circle,rgba(192,57,43,0.08) 0%,transparent 70%);}
+.cover-eyebrow{font-size:11px;font-weight:700;letter-spacing:3.5px;color:var(--emas);text-transform:uppercase;margin-bottom:28px;display:flex;align-items:center;gap:10px;}
+.cover-eyebrow::before{content:'';width:32px;height:2px;background:var(--emas);}
+.cover h1{font-family:'Playfair Display',serif;font-size:58px;font-weight:900;line-height:1.05;margin-bottom:6px;}
+.cover h1 em{color:var(--merah);font-style:normal;}
+.cover-sub{font-size:16px;color:#9AB4C8;max-width:580px;margin-bottom:32px;font-weight:400;line-height:1.6;}
+.cover-tagline{display:inline-block;border-left:4px solid var(--emas);padding:14px 20px;background:rgba(212,160,23,0.07);font-style:italic;color:#D6E8F2;font-size:15px;max-width:660px;margin-bottom:44px;border-radius:0 6px 6px 0;}
+.cover-pills{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:40px;}
+.cover-pill{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.15);border-radius:20px;padding:6px 16px;font-size:12px;color:#B8CDD8;font-weight:500;}
+.cover-meta{display:flex;gap:48px;flex-wrap:wrap;}
+.cover-meta-item{font-size:12px;color:#6A8FA8;}
+.cover-meta-item strong{color:var(--putih);display:block;font-size:15px;font-weight:600;}
+
+/* LAYOUT */
+.wrap{max-width:1080px;margin:0 auto;padding:44px 20px;}
+
+/* TOC */
+.toc{background:var(--putih);border-radius:12px;padding:36px 40px;box-shadow:0 2px 16px rgba(0,0,0,0.06);margin-bottom:32px;}
+.toc-title{font-size:11px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--merah);margin-bottom:20px;}
+.toc-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px 48px;}
+.toc-row{display:flex;align-items:baseline;gap:12px;padding:8px 0;border-bottom:1px solid var(--abu2);font-size:13.5px;}
+.toc-row:last-child{border-bottom:none;}
+.toc-n{font-weight:700;color:var(--merah);min-width:22px;font-size:12px;}
+
+/* SECTION */
+.sec{background:var(--putih);border-radius:12px;padding:40px;box-shadow:0 2px 16px rgba(0,0,0,0.06);margin-bottom:28px;}
+.sec-hd{display:flex;align-items:center;gap:14px;padding-bottom:18px;margin-bottom:24px;border-bottom:1px solid var(--abu2);}
+.sec-num{background:var(--biru);color:var(--putih);width:34px;height:34px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:13px;flex-shrink:0;}
+.sec h2{font-family:'Playfair Display',serif;font-size:21px;color:var(--biru);font-weight:700;}
+.sec h3{font-size:14px;font-weight:700;color:var(--biru2);margin:24px 0 10px;padding-left:12px;border-left:3px solid var(--merah);letter-spacing:0.2px;}
+.sec h4{font-size:13px;font-weight:600;color:var(--biru3);margin:16px 0 8px;text-transform:uppercase;letter-spacing:0.5px;}
+p{margin-bottom:10px;font-size:14.5px;}
+
+/* CALLOUT */
+.box{border-radius:8px;padding:16px 20px;margin:16px 0;font-size:14px;}
+.box-gold{background:var(--emas2);border-left:4px solid var(--emas);}
+.box-red{background:#FDEDEC;border-left:4px solid var(--merah);}
+.box-blue{background:#EAF3FB;border-left:4px solid var(--biru3);}
+.box-green{background:var(--hijau2);border-left:4px solid var(--hijau);}
+.box-gray{background:var(--abu);border-left:4px solid var(--abu3);}
+.box-purple{background:var(--ungu2);border-left:4px solid var(--ungu);}
+
+/* TABLE */
+.tw{overflow-x:auto;margin:14px 0;}
+table{width:100%;border-collapse:collapse;font-size:13.5px;}
+thead tr{background:var(--biru);color:var(--putih);}
+th{padding:11px 14px;text-align:left;font-weight:600;font-size:12.5px;letter-spacing:0.3px;}
+td{padding:10px 14px;border-bottom:1px solid var(--abu2);vertical-align:top;}
+tr:nth-child(even) td{background:var(--abu);}
+tr:last-child td{border-bottom:none;}
+
+/* BADGE */
+.b{display:inline-block;font-size:11px;font-weight:700;padding:2px 8px;border-radius:20px;}
+.b-red{background:#FDEDEC;color:#922B21;}
+.b-green{background:var(--hijau2);color:var(--hijau);}
+.b-blue{background:#EAF3FB;color:var(--biru3);}
+.b-gold{background:var(--emas2);color:#7D6608;}
+.b-gray{background:var(--abu2);color:var(--abu3);}
+.b-purple{background:var(--ungu2);color:var(--ungu);}
+.tag{display:inline-block;background:var(--merah);color:var(--putih);font-size:10px;font-weight:700;padding:1px 7px;border-radius:4px;letter-spacing:0.4px;vertical-align:middle;margin-left:5px;}
+.tag-green{background:var(--hijau);}
+.tag-purple{background:var(--ungu);}
+
+/* BENEFIT GRID */
+.benefit-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:16px;margin:20px 0;}
+.benefit-card{border:1px solid var(--abu2);border-radius:10px;padding:20px;transition:box-shadow 0.2s;}
+.benefit-card:hover{box-shadow:0 4px 16px rgba(0,0,0,0.08);}
+.benefit-icon{font-size:28px;margin-bottom:10px;}
+.benefit-who{font-weight:700;font-size:13px;color:var(--biru);margin-bottom:6px;}
+.benefit-desc{font-size:13px;color:var(--abu3);line-height:1.5;}
+
+/* KPI GRID */
+.kpi-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:14px;margin:20px 0;}
+.kpi-card{background:var(--biru);color:var(--putih);border-radius:10px;padding:18px;}
+.kpi-val{font-family:'Playfair Display',serif;font-size:30px;font-weight:900;color:var(--emas);line-height:1;margin-bottom:4px;}
+.kpi-label{font-size:12px;color:#9AB4C8;line-height:1.4;}
+
+/* TIMELINE */
+.tl{padding-left:26px;position:relative;margin:16px 0;}
+.tl::before{content:'';position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:var(--abu2);}
+.tl-item{position:relative;margin-bottom:22px;}
+.tl-dot{position:absolute;left:-22px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--merah);border:2px solid var(--putih);box-shadow:0 0 0 2px var(--merah);}
+.tl-phase{font-size:11px;font-weight:700;color:var(--merah);letter-spacing:1px;text-transform:uppercase;margin-bottom:2px;}
+.tl-title{font-weight:700;font-size:14px;color:var(--biru);}
+.tl-desc{font-size:13px;color:var(--abu3);margin-top:3px;}
+
+/* LIST */
+.ul{padding-left:18px;margin:10px 0;}
+.ul li{margin-bottom:8px;font-size:14px;}
+.ul li::marker{color:var(--merah);}
+.ol{padding-left:18px;margin:10px 0;}
+.ol li{margin-bottom:10px;font-size:14px;}
+
+/* BALANCE BAR */
+.bal-wrap{margin:18px 0;}
+.bal-row{margin-bottom:14px;}
+.bal-labels{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:6px;}
+.bal-bar{height:18px;border-radius:9px;overflow:hidden;}
+.bal-fill{height:100%;display:flex;}
+.bal-w{background:var(--biru3);}
+.bal-p{background:var(--merah);}
+.bal-note{font-size:12px;color:var(--abu3);margin-top:4px;text-align:center;}
+
+/* HUKUM CARD */
+.hukum-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:16px 0;}
+.hukum-card{border:1px solid var(--abu2);border-radius:8px;padding:16px;}
+.hukum-step{font-size:11px;font-weight:700;color:var(--emas);letter-spacing:1px;text-transform:uppercase;margin-bottom:6px;}
+.hukum-title{font-weight:700;font-size:13px;color:var(--biru);margin-bottom:4px;}
+.hukum-desc{font-size:12.5px;color:var(--abu3);}
+
+/* SCENARIO CARD */
+.scenario-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:16px 0;}
+.scenario-card{border-radius:10px;padding:18px;border:1px solid var(--abu2);}
+.scenario-card.resist{background:#FEF9F0;border-color:#D4A017;}
+.scenario-card.attack{background:#FEF0F0;border-color:#C0392B;}
+.scenario-card.neutral{background:#F0F7FE;border-color:#2E6DA4;}
+.scenario-icon{font-size:22px;margin-bottom:8px;}
+.scenario-label{font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;margin-bottom:6px;}
+.scenario-label.resist{color:#7D6608;}
+.scenario-label.attack{color:#922B21;}
+.scenario-label.neutral{color:var(--biru3);}
+.scenario-title{font-weight:700;font-size:13.5px;color:var(--biru);margin-bottom:6px;}
+.scenario-resp{font-size:13px;color:var(--teks);line-height:1.55;}
+
+/* RUBRIK */
+.rubrik-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0;}
+.rubrik-card{border-radius:8px;padding:14px;}
+.rubrik-valid{background:var(--hijau2);border:1px solid #A8D5BB;}
+.rubrik-invalid{background:#FDEDEC;border:1px solid #F5B7B1;}
+.rubrik-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;}
+.rubrik-valid .rubrik-label{color:var(--hijau);}
+.rubrik-invalid .rubrik-label{color:#922B21;}
+.rubrik-list{font-size:13px;color:var(--teks);}
+.rubrik-list li{margin-bottom:4px;list-style:none;padding-left:16px;position:relative;}
+.rubrik-list li::before{content:'✓';position:absolute;left:0;}
+.rubrik-invalid .rubrik-list li::before{content:'✗';color:#C0392B;}
+.rubrik-valid .rubrik-list li::before{color:var(--hijau);}
+
+/* DUTA CARD */
+.duta-wrap{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:16px 0;}
+.duta-card{background:var(--biru);color:var(--putih);border-radius:10px;padding:18px;text-align:center;}
+.duta-icon{font-size:32px;margin-bottom:10px;}
+.duta-title{font-weight:700;font-size:13px;color:var(--emas);margin-bottom:6px;}
+.duta-desc{font-size:12px;color:#9AB4C8;line-height:1.5;}
+
+/* FOOTER */
+.footer{background:var(--biru);color:#6A8FA8;text-align:center;padding:40px 24px;font-size:13px;}
+.footer strong{color:var(--putih);}
+.footer-logo{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:var(--putih);margin-bottom:8px;}
+.footer-logo em{color:var(--merah);font-style:normal;}
+
+/* CHANGELOG */
+.changelog{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:16px 0;}
+.changelog-item{background:var(--abu);border-radius:8px;padding:12px 16px;font-size:13px;}
+.changelog-ver{font-weight:700;color:var(--merah);margin-bottom:4px;}
+
+@media print{
+  body{background:white;}
+  .sec,.toc{box-shadow:none;border:1px solid #ddd;page-break-inside:avoid;}
+  .cover{print-color-adjust:exact;-webkit-print-color-adjust:exact;}
+}
+@media(max-width:700px){
+  .cover{padding:40px 22px 36px;}
+  .cover h1{font-size:38px;}
+  .toc-grid,.hukum-grid,.scenario-grid,.rubrik-grid,.duta-wrap,.changelog{grid-template-columns:1fr;}
+  .sec{padding:24px 16px;}
+  .benefit-grid,.kpi-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- COVER -->
+<div class="cover">
+  <div class="cover-bg"></div>
+  <div class="cover-bg2"></div>
+  <div class="cover-eyebrow">Blueprint Resmi · Versi Final 5.0</div>
+  <h1>REPORT<br><em>POLIS</em></h1>
+  <p class="cover-sub">Aplikasi Kolaborasi Warga dan Kepolisian Indonesia<br>Sistem Rating, Transparansi, Alat Bantu Kinerja, dan Ketahanan Institusional Berbasis Digital</p>
+  <div class="cover-tagline">
+    "Jembatan kepercayaan antara warga dan kepolisian Indonesia — menguntungkan semua pihak, memajukan institusi bersama."
+  </div>
+  <div class="cover-pills">
+    <span class="cover-pill">✅ Adil untuk Warga</span>
+    <span class="cover-pill">✅ Adil untuk Polisi</span>
+    <span class="cover-pill">✅ Mendukung Pemerintah</span>
+    <span class="cover-pill">✅ Berbasis Data Nyata</span>
+    <span class="cover-pill">✅ Tahan Sabotase</span>
+    <span class="cover-pill">✅ Siap Implementasi</span>
+  </div>
+  <div class="cover-meta">
+    <div class="cover-meta-item"><strong>Versi 5.0 — Final</strong>Penyempurnaan Komprehensif</div>
+    <div class="cover-meta-item"><strong>Juni 2025</strong>Terakhir diperbarui</div>
+    <div class="cover-meta-item"><strong>Keseimbangan</strong>Warga 60% · Polri 40%</div>
+    <div class="cover-meta-item"><strong>Status</strong>Siap Presentasi & Implementasi</div>
+  </div>
+</div>
+
+<div class="wrap">
+
+<!-- CATATAN V5 -->
+<div class="box box-gold" style="margin-bottom:28px;">
+  <strong>📋 Yang Baru di Versi 5.0 (Penyempurnaan dari V4):</strong> (1) Model bisnis jangka panjang & proyeksi finansial, (2) Strategi resistensi internal Polri lengkap dengan skenario & respons, (3) Rubrik laporan valid/tidak valid yang konkret, (4) Kebijakan privasi anggota Polri (PDPL Compliance), (5) Sistem anti-bot berlapis (behavioral analysis + device fingerprinting), (6) Sunset Clause direvisi — identitas pelapor TIDAK PERNAH dirilis, (7) SLA berbasis kapasitas wilayah (daerah 3T mendapat penyesuaian), (8) Sistem gamifikasi anti-eksploitasi, (9) Program Duta Polisi sebagai strategi adopsi, (10) Jalur hukum terintegrasi (tombol LBH langsung), (11) Roadmap ekspansi ke institusi lain, (12) Spesifikasi teknis SMS Gateway, (13) Protokol konsensus data antar server.
+</div>
+
+<!-- TOC -->
+<div class="toc">
+  <div class="toc-title">Daftar Isi</div>
+  <div class="toc-grid">
+    <div class="toc-row"><span class="toc-n">1</span>Ringkasan Eksekutif</div>
+    <div class="toc-row"><span class="toc-n">10</span>Moderasi & Rubrik Laporan Valid</div>
+    <div class="toc-row"><span class="toc-n">2</span>Visi & Filosofi Kolaborasi</div>
+    <div class="toc-row"><span class="toc-n">11</span>Skema Anti-Manipulasi + Sunset Clause Rev.</div>
+    <div class="toc-row"><span class="toc-n">3</span>Masalah yang Diselesaikan</div>
+    <div class="toc-row"><span class="toc-n">12</span>Lembaga Pengawas & Pihak Terlibat</div>
+    <div class="toc-row"><span class="toc-n">4</span>Manfaat bagi Semua Pihak</div>
+    <div class="toc-row"><span class="toc-n">13</span>Rencana Implementasi Bertahap</div>
+    <div class="toc-row"><span class="toc-n">5</span>Prinsip Dasar & Keseimbangan</div>
+    <div class="toc-row"><span class="toc-n">14</span>KPI & Indikator Keberhasilan</div>
+    <div class="toc-row"><span class="toc-n">6</span>Fitur Inti / MVP (F1–F8)</div>
+    <div class="toc-row"><span class="toc-n">15</span>Roadmap Hukum & Regulasi</div>
+    <div class="toc-row"><span class="toc-n">7</span>Fitur Lanjutan (Bertahap)</div>
+    <div class="toc-row"><span class="toc-n">16</span>Arsitektur Teknis & Biaya</div>
+    <div class="toc-row"><span class="toc-n">8</span>Alat Bantu Kinerja Polisi</div>
+    <div class="toc-row"><span class="toc-n">17</span>Model Bisnis & Keberlanjutan Finansial</div>
+    <div class="toc-row"><span class="toc-n">9</span>Jam Kerja & SLA Dinamis per Wilayah</div>
+    <div class="toc-row"><span class="toc-n">18</span>Strategi Resistensi & Program Duta Polisi</div>
+    <div class="toc-row"><span class="toc-n">–</span>Aksesibilitas & Inklusivitas</div>
+    <div class="toc-row"><span class="toc-n">–</span>Lampiran</div>
+  </div>
+</div>
+
+<!-- 1. RINGKASAN EKSEKUTIF -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">1</div><h2>Ringkasan Eksekutif</h2></div>
+  <p><strong>Report Polis</strong> adalah aplikasi kolaborasi digital antara warga dan kepolisian Indonesia. Aplikasi ini memungkinkan masyarakat memberikan rating, ulasan, dan laporan atas layanan kepolisian secara <strong>anonim namun akuntabel</strong> — sekaligus menjadi <strong>alat bantu kerja nyata bagi polisi</strong> dalam mengelola laporan, memantau reputasi, dan meningkatkan kualitas layanan.</p>
+  <p>Rating yang masuk mempengaruhi kenaikan pangkat dan tunjangan secara proporsional. Sistem dilengkapi peta kantor polisi, mekanisme laporan viral, dashboard pimpinan realtime, dan perlindungan berlapis bagi pelapor — semua dicatat dalam blockchain untuk mencegah manipulasi.</p>
+  <p>Versi 5.0 menutup seluruh celah strategis dari V4: model bisnis yang berkelanjutan tanpa bergantung penuh pada APBN, strategi konkret menghadapi resistensi internal Polri, rubrik laporan yang jelas, perlindungan data anggota Polri, dan program Duta Polisi sebagai strategi adopsi terkuat.</p>
+  <div class="box box-blue" style="margin-top:16px;">
+    <strong>Perbedaan utama dari V4:</strong> V5 bukan hanya lebih lengkap secara fitur — ini adalah blueprint yang <em>tahan banting secara politik, hukum, finansial, dan teknis</em>. Setiap celah yang bisa digunakan untuk menyerang atau mematikan aplikasi ini dari dalam maupun luar telah ditutup.
+  </div>
+</div>
+
+<!-- 2. VISI & FILOSOFI -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">2</div><h2>Visi & Filosofi Kolaborasi</h2></div>
+  <h3>Visi</h3>
+  <p>Mewujudkan kepolisian Indonesia yang dipercaya publik melalui transparansi, kolaborasi, dan penghargaan berbasis kinerja nyata — bukan sekadar senioritas.</p>
+  <h3>Misi</h3>
+  <ul class="ul">
+    <li>Memberi warga saluran laporan yang aman, terverifikasi, dan berdampak nyata</li>
+    <li>Memberi polisi alat kerja yang memudahkan tugas dan membantu mereka berkembang</li>
+    <li>Memberi pimpinan Polri data akurat untuk pengambilan keputusan</li>
+    <li>Membangun kepercayaan publik terhadap institusi kepolisian secara berkelanjutan</li>
+  </ul>
+  <h3>Pergeseran Mindset yang Dituju</h3>
+  <div class="tw">
+  <table>
+    <thead><tr><th>Mindset Lama</th><th>Mindset Baru (Target)</th></tr></thead>
+    <tbody>
+      <tr><td>"Rakyat butuh polisi"</td><td>"Polisi dan rakyat saling membutuhkan"</td></tr>
+      <tr><td>"Laporan warga = ancaman"</td><td>"Laporan warga = masukan untuk berkembang"</td></tr>
+      <tr><td>"Rating = hukuman"</td><td>"Rating = cermin dan kompas kinerja"</td></tr>
+      <tr><td>"Transparansi = kelemahan"</td><td>"Transparansi = kekuatan & kepercayaan"</td></tr>
+      <tr><td>"Polisi paling tahu"</td><td>"Kolaborasi menghasilkan yang terbaik"</td></tr>
+      <tr><td>"App ini mengawasi kami"</td><td>"App ini merayakan yang terbaik dari kami"</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- 3. MASALAH -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">3</div><h2>Masalah yang Diselesaikan</h2></div>
+  <div class="tw">
+  <table>
+    <thead><tr><th>#</th><th>Masalah</th><th>Dampak</th><th>Pihak Terdampak</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Pungli & penyimpangan oknum</td><td>Korban takut lapor, tidak ada sanksi cepat</td><td><span class="b b-red">Warga</span></td></tr>
+      <tr><td>2</td><td>Tidak ada sistem rating publik</td><td>Tidak ada insentif nyata untuk melayani baik</td><td><span class="b b-red">Warga</span></td></tr>
+      <tr><td>3</td><td>Rakyat takut melapor</td><td>Ancaman balik, intimidasi, laporan menggantung</td><td><span class="b b-red">Warga</span></td></tr>
+      <tr><td>4</td><td>Polisi baik tidak dapat apresiasi</td><td>Demoralisasi, karier stagnan meski berprestasi</td><td><span class="b b-blue">Polisi Baik</span></td></tr>
+      <tr><td>5</td><td>Pengawasan internal kurang transparan</td><td>Oknum berlindung, polisi jujur ikut terdampak</td><td><span class="b b-red">Warga</span> <span class="b b-blue">Polisi Baik</span></td></tr>
+      <tr><td>6</td><td>Tidak ada data kinerja realtime</td><td>Pimpinan sulit buat keputusan berbasis fakta</td><td><span class="b b-gold">Pimpinan Polri</span></td></tr>
+      <tr><td>7</td><td>Polisi tidak bisa membela diri dari fitnah</td><td>Karier rusak tanpa proses yang adil</td><td><span class="b b-blue">Polisi Baik</span></td></tr>
+      <tr><td>8</td><td>Laporan polisi tersebar tidak terstruktur</td><td>Viral acak, tidak berdampak sistemik</td><td><span class="b b-red">Warga</span> <span class="b b-gold">Pimpinan Polri</span></td></tr>
+      <tr><td>9</td><td>Tidak ada jalur hukum terintegrasi</td><td>Warga tahu ada masalah tapi tidak tahu langkah selanjutnya</td><td><span class="b b-red">Warga</span></td></tr>
+      <tr><td>10</td><td>Kepercayaan publik ke Polri rendah</td><td>Legitimasi institusi melemah, kerjasama masyarakat menurun</td><td><span class="b b-gold">Institusi Polri</span></td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- 4. MANFAAT -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">4</div><h2>Manfaat bagi Semua Pihak</h2></div>
+  <div class="benefit-grid">
+    <div class="benefit-card">
+      <div class="benefit-icon">👤</div>
+      <div class="benefit-who">Warga Umum</div>
+      <div class="benefit-desc">Bisa lapor aman dan anonim, laporan ditindaklanjuti, tahu kualitas pelayanan polisi sebelum datang, dapat reward atas partisipasi, akses jalur hukum langsung dari app.</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">👮</div>
+      <div class="benefit-who">Polisi Baik</div>
+      <div class="benefit-desc">Reputasi terbangun transparan, karier lebih cepat naik, dapat Sertifikat Polisi Bersih, pujian warga masuk ke atasan, alat kerja efisien, dan peluang jadi Duta Polisi.</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🏛️</div>
+      <div class="benefit-who">Institusi Polri</div>
+      <div class="benefit-desc">Kepercayaan publik meningkat terukur, data kinerja realtime, oknum terekspos sendiri, citra institusi membaik, dan mendapat pendanaan tambahan dari sistem yang berkelanjutan.</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">📊</div>
+      <div class="benefit-who">Pimpinan Polri</div>
+      <div class="benefit-desc">Dashboard realtime, heatmap masalah per wilayah, data berbasis fakta untuk mutasi & promosi, deteksi dini potensi skandal.</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🏛️</div>
+      <div class="benefit-who">Pemerintah & DPR</div>
+      <div class="benefit-desc">Data kinerja kepolisian per provinsi realtime, dasar kebijakan lebih akurat, alokasi anggaran lebih tepat sasaran.</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">⚖️</div>
+      <div class="benefit-who">LBH & Komnas HAM</div>
+      <div class="benefit-desc">Referral langsung dari dalam app, laporan terstruktur dan terverifikasi, data sistemik untuk advokasi, jalur pelaporan yang kredibel.</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🎓</div>
+      <div class="benefit-who">Peneliti & Akademisi</div>
+      <div class="benefit-desc">API data anonim untuk studi reformasi kepolisian, data longitudinal yang belum pernah ada, kolaborasi riset kebijakan publik.</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">💼</div>
+      <div class="benefit-who">Mitra Privat & CSR</div>
+      <div class="benefit-desc">Peluang sponsorship bermakna sosial tinggi, akses branding di platform dengan jutaan pengguna, kontribusi nyata pada reformasi tata kelola Indonesia.</div>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-icon">🌏</div>
+      <div class="benefit-who">Masyarakat Luas</div>
+      <div class="benefit-desc">Lingkungan lebih aman karena polisi termotivasi, kepercayaan sosial meningkat, model tata kelola yang bisa jadi contoh untuk lembaga lain.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 5. PRINSIP DASAR -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">5</div><h2>Prinsip Dasar & Keseimbangan</h2></div>
+  <h3>Untuk Warga</h3>
+  <ul class="ul">
+    <li>Login wajib <strong>KTP + face recognition liveness</strong> + device fingerprinting — 1 akun per NIK</li>
+    <li>Publik hanya melihat user ID anonim, identitas terlindungi berlapis dengan enkripsi key sharding</li>
+    <li>Rating tidak dapat dihapus sepihak — butuh panel 3 lembaga</li>
+    <li>Ada jalur banding ke Ombudsman jika laporan ditolak tanpa alasan jelas</li>
+    <li>Akses jalur hukum (LBH/Komnas HAM) langsung dari dalam aplikasi</li>
+  </ul>
+  <h3>Untuk Polri — Hak yang Dijamin Sistem</h3>
+  <ul class="ul">
+    <li>Hak <strong>klarifikasi publik</strong> di bawah setiap ulasan</li>
+    <li>Rating dihitung rata-rata <strong>90 hari</strong>, bukan insiden tunggal</li>
+    <li><strong>Mode Situasi Berat</strong> saat bertugas di kondisi darurat/bencana</li>
+    <li>Bisa laporkan balik warga yang terbukti membuat laporan palsu</li>
+    <li>Polisi berprestasi dapat <strong>Sertifikat Polisi Bersih</strong> resmi</li>
+    <li><strong>Periode adaptasi 30 hari</strong> saat pertama bergabung</li>
+    <li><strong>Kebijakan privasi data anggota</strong> — data kinerja per-NRP tidak pernah dijual, tidak bisa diakses publik secara individual kecuali oleh atasannya langsung (lihat Bab 5.1)</li>
+  </ul>
+
+  <h3>5.1 Kebijakan Privasi Data Anggota Polri (PDPL Compliance)</h3>
+  <div class="box box-purple">
+    <strong>Prinsip dasar:</strong> Data rating anggota adalah data kinerja institusional — bukan data pribadi yang bisa diakses sembarang pihak. Kepatuhan terhadap UU PDP No. 27 Tahun 2022 wajib diterapkan penuh.
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Data</th><th>Akses Publik</th><th>Akses Atasan</th><th>Akses Panel Pengawas</th></tr></thead>
+    <tbody>
+      <tr><td>Rata-rata rating institusi (Polsek/Polres)</td><td>✅ Tampil publik</td><td>✅</td><td>✅</td></tr>
+      <tr><td>Rating per-NRP (individual)</td><td>❌ Tidak tampil publik</td><td>✅ Atasan langsung</td><td>✅ Jika ada investigasi</td></tr>
+      <tr><td>Isi laporan/ulasan spesifik</td><td>✅ Anonim pelapor</td><td>✅</td><td>✅</td></tr>
+      <tr><td>Log lokasi tugas & shift</td><td>❌ Tidak pernah publik</td><td>✅</td><td>✅ Jika ada investigasi</td></tr>
+      <tr><td>Data identitas anggota</td><td>❌ Tidak pernah publik</td><td>✅</td><td>✅ Dengan otorisasi panel</td></tr>
+      <tr><td>Statistik kinerja agregat (wilayah)</td><td>✅ Data agregat anonim</td><td>✅</td><td>✅</td></tr>
+    </tbody>
+  </table></div>
+  <ul class="ul">
+    <li>Data individu anggota <strong>tidak boleh dikombinasikan</strong> dengan data lain yang bisa mengidentifikasi lokasi fisik anggota secara realtime — ini risiko keamanan jiwa</li>
+    <li>Setiap akses ke data per-NRP dicatat dalam log audit yang tidak bisa diubah</li>
+    <li>Anggota berhak melihat siapa yang mengakses data mereka dan kapan</li>
+    <li>Data dihapus dari sistem jika anggota pensiun (kecuali jika ada kasus hukum aktif)</li>
+  </ul>
+
+  <h3>Audit Keseimbangan</h3>
+  <div class="bal-wrap">
+    <div class="bal-row">
+      <div class="bal-labels"><span>🟦 Warga — V2: 70%</span><span>🟥 Polri — V2: 30%</span></div>
+      <div class="bal-bar"><div class="bal-fill"><div class="bal-w" style="width:70%"></div><div class="bal-p" style="width:30%"></div></div></div>
+      <div class="bal-note">Versi 2.0 — Terlalu berat ke warga, mudah ditolak secara institusional</div>
+    </div>
+    <div class="bal-row">
+      <div class="bal-labels"><span>🟦 Warga — V5: 60%</span><span>🟥 Polri — V5: 40%</span></div>
+      <div class="bal-bar"><div class="bal-fill"><div class="bal-w" style="width:60%"></div><div class="bal-p" style="width:40%"></div></div></div>
+      <div class="bal-note">Versi 5.0 Final — Tetap pro-warga, cukup adil agar Polri mau berkolaborasi</div>
+    </div>
+  </div>
+</div>
+
+<!-- 6. FITUR INTI -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">6</div><h2>Fitur Inti / MVP (F1–F8)</h2></div>
+  <div class="box box-blue">Semua fitur ini wajib ada di rilis pertama (Bulan 1–6).</div>
+  <div class="tw" style="margin-top:16px;">
+  <table>
+    <thead><tr><th>Kode</th><th>Fitur</th><th>Deskripsi</th></tr></thead>
+    <tbody>
+      <tr><td><strong>F1</strong></td><td>Rating Institusi</td><td>Bintang 1–5 untuk Polsek, Polres, Polda. Top 50 terbaik & yang perlu perhatian per wilayah. Institusi berperingkat baik dapat piagam Kapolri tahunan.</td></tr>
+      <tr><td><strong>F2</strong></td><td>Rating Per Anggota</td><td>Setiap polisi (NRP) punya profil & rating. Dihitung rata-rata 90 hari. Rating per-NRP tidak tampil publik — hanya untuk atasan dan dashboard pimpinan. Yang tampil publik adalah rating agregat institusi.</td></tr>
+      <tr><td><strong>F3</strong></td><td>Peta Kantor Polisi + Ulasan</td><td>Pin warna (hijau/kuning/merah) berdasarkan rating institusi. Klik → lihat ulasan, jam operasional, tombol lapor, filter "Polsek Terbaik Terdekat" radius 5 km.</td></tr>
+      <tr><td><strong>F4</strong></td><td>Postingan dengan Verifikasi</td><td>Upload bukti → verifikasi tim independen (maks 2 jam) → 500 like/6 jam = status Perlu Perhatian → polisi mendapat notifikasi untuk merespon dalam waktu SLA yang berlaku.</td></tr>
+      <tr><td><strong>F5</strong></td><td>Dashboard Realtime Pimpinan</td><td>Kapolri/Kapolda lihat heatmap rating per wilayah, anggota yang perlu perhatian, laporan belum ditanggapi, log akses identitas, tren kinerja mingguan.</td></tr>
+      <tr><td><strong>F6</strong></td><td>Perlindungan Pelapor</td><td>Anonim terverifikasi. Tombol darurat "Identitas Saya Terancam". Notifikasi ke pelapor setiap kali identitasnya diakses. Sanksi berat bagi pelanggar. Identitas TIDAK PERNAH dirilis bahkan dalam kondisi darurat sistem.</td></tr>
+      <tr><td><strong>F7</strong></td><td>Gamifikasi Anti-Eksploitasi</td><td>Poin untuk pelapor valid dengan sistem pengecekan silang. Polisi rating tinggi dapat bonus tunjangan + Sertifikat Polisi Bersih. Poin tidak bisa dikumpulkan dari banyak laporan serupa dalam waktu singkat (cooling down).</td></tr>
+      <tr><td><strong>F8</strong></td><td>Laporan Prioritas Real-time</td><td>Tombol "Laporkan Prioritas" untuk kejadian berlangsung → notifikasi langsung ke Polda & dashboard Kapolres. Live streaming bisa dikirim. SLA berdasarkan kapasitas wilayah (lihat Bab 9).</td></tr>
+    </tbody>
+  </table>
+  </div>
+</div>
+
+<!-- 7. FITUR LANJUTAN -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">7</div><h2>Fitur Lanjutan (Pengembangan Bertahap)</h2></div>
+
+  <h3>7.1 Kecerdasan Buatan (AI)</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Fitur AI</th><th>Fungsi</th></tr></thead>
+    <tbody>
+      <tr><td>Deteksi dini pola keluhan</td><td>Analisis lonjakan keluhan serupa dalam 7 hari → peringatan preventif ke Kapolres</td></tr>
+      <tr><td>Verifikasi sentimen ulasan</td><td>Cocokkan teks dengan rating bintang. Tidak sesuai → review manual</td></tr>
+      <tr><td>Deteksi lonjakan tidak wajar</td><td>&gt;10 rating negatif/jam ke satu Polsek → SMS otomatis ke Kapolres & Propam untuk investigasi</td></tr>
+      <tr><td>Behavioral analysis anti-bot</td><td>Deteksi pola input tidak manusiawi: kecepatan ketik, pola navigasi, waktu antar-aksi — tanpa perlu data tambahan dari pengguna</td></tr>
+      <tr><td>Auto-transkrip suara</td><td>Rekam suara → AI ubah ke teks laporan (untuk warga buta huruf atau penyandang disabilitas)</td></tr>
+      <tr><td>Deteksi deepfake & manipulasi</td><td>AI awal + human review untuk video yang mencurigakan</td></tr>
+      <tr><td>Rekomendasi polisi terbaik</td><td>Berdasarkan rating institusi & lokasi, tampilkan Polsek dengan rekam jejak terbaik dalam radius 5 km</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>7.2 Integrasi Sistem Eksisting</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Sistem</th><th>Integrasi</th></tr></thead>
+    <tbody>
+      <tr><td>ETLE (tilang kamera)</td><td>Warga bisa rating proses penilangan setelah menerima tilang</td></tr>
+      <tr><td>SIM & STNK online (Korlantas)</td><td>Notifikasi rating opsional setelah selesai perpanjangan</td></tr>
+      <tr><td>Call center 110</td><td>Rating opsional setelah panggilan darurat selesai</td></tr>
+      <tr><td>Lapor.go.id (KemenPANRB)</td><td>Laporan berat diteruskan otomatis ke sistem pengaduan nasional</td></tr>
+      <tr><td>LBH & Komnas HAM</td><td>Tombol "Saya Ingin Gugat Secara Hukum" → referral langsung dengan data laporan terenkripsi ke LBH terdekat</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>7.3 Perlindungan Khusus Korban</h3>
+  <ul class="ul">
+    <li><strong>Pelaporan bertahap</strong> — simpan draft, lengkapi kapan saja</li>
+    <li><strong>Pendampingan psikologis</strong> — tombol "Butuh Dukungan" → relawan Komnas HAM/LBH</li>
+    <li><strong>Sembunyikan ikon app</strong> — ubah tampilan jadi "Kalkulator" atau "Cuaca"</li>
+    <li><strong>Bukti terkunci waktu</strong> — bukti hanya bisa diakses polisi setelah 7 hari (smart contract)</li>
+    <li><strong>Wali Laporan</strong> — tunjuk keluarga/LBH sebagai pewaris laporan</li>
+    <li><strong>Mediasi Online</strong> — sebelum laporan publik, tersedia opsi mediasi terpandu Ombudsman</li>
+    <li><strong>Jalur Hukum Terintegrasi</strong> — dari laporan ke pendampingan hukum LBH dalam satu alur tanpa keluar aplikasi</li>
+  </ul>
+
+  <h3>7.4 Gamifikasi Lanjutan (Anti-Eksploitasi)</h3>
+  <div class="box box-gold">
+    <strong>Prinsip gamifikasi sehat:</strong> Reward diberikan untuk kualitas laporan, bukan kuantitas. Sistem mendeteksi "pelaporan kompetitif" — orang yang lapor bukan karena masalah nyata, tapi demi poin.
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Fitur</th><th>Cara Kerja</th><th>Anti-Eksploitasi</th></tr></thead>
+    <tbody>
+      <tr><td>Papan peringkat kecamatan</td><td>Kecamatan laporan valid terbanyak → "Kecamatan Peduli Hukum"</td><td>Dihitung dari laporan valid terverifikasi, bukan jumlah laporan masuk</td></tr>
+      <tr><td>Poin pelapor</td><td>Poin diberikan saat laporan diverifikasi valid</td><td>Cooling down 48 jam antar laporan ke objek yang sama. Laporan palsu memangkas poin secara signifikan.</td></tr>
+      <tr><td>Lencana prestisius</td><td>"Perintis", "Warga Aktif", "Jurnalis Warga", "Penjaga Integritas"</td><td>Lencana hanya bisa diperoleh dari laporan berbeda secara substansi, bukan variasi laporan serupa</td></tr>
+      <tr><td>Sertifikat Polisi Bersih</td><td>Rating institusi ≥4.5 selama 1 tahun penuh → sertifikat digital + bonus tunjangan</td><td>—</td></tr>
+      <tr><td>Piagam Institusi Terbaik</td><td>Polsek/Polres rating terbaik nasional & provinsi → piagam resmi Kapolri + anggaran pelatihan</td><td>—</td></tr>
+      <tr><td>Penghargaan Publik Tahunan</td><td>Polling warga: Polisi Paling Ramah, Tercepat Tanggap, Paling Jujur</td><td>Voting 1 NIK = 1 suara per kategori, diverifikasi sebelum masuk hitungan</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>7.5 Edukasi Warga Interaktif</h3>
+  <ul class="ul">
+    <li><strong>Tutorial onboarding</strong> — warga baru melalui panduan interaktif 5 menit</li>
+    <li><strong>Contoh laporan valid vs tidak valid</strong> — ditampilkan visual (lihat Bab 10)</li>
+    <li><strong>FAQ bahasa sederhana</strong> — Bahasa Indonesia & 5 bahasa daerah</li>
+    <li><strong>Simulasi laporan</strong> — warga bisa coba laporan latihan sebelum melapor sungguhan</li>
+    <li><strong>Chatbot panduan</strong> — menjawab pertanyaan umum 24 jam</li>
+  </ul>
+
+  <h3>7.6 Geolokasi Cerdas</h3>
+  <ul class="ul">
+    <li>Notifikasi saat mendekati Polsek berdasarkan rating institusi</li>
+    <li>Heatmap area yang sering dilaporkan (pasar, terminal, lampu merah)</li>
+    <li>Alert komunitas realtime — jika 10 warga konfirmasi laporan di titik sama dalam 15 menit, pengguna di radius 5 km mendapat notifikasi</li>
+  </ul>
+
+  <h3>7.7 Blockchain & Akuntabilitas</h3>
+  <ul class="ul">
+    <li>Token reputasi non-finansial (simbolis) untuk institusi rating tinggi</li>
+    <li>Kontrak pintar: rating institusi &lt;2.5 selama 2 bulan berturut-turut → otomatis panggil Propam</li>
+    <li>Setiap percobaan penghapusan ilegal tercatat permanen di Hyperledger Fabric</li>
+  </ul>
+
+  <h3>7.8 Dashboard Pemerintah & DPR</h3>
+  <ul class="ul">
+    <li>Dashboard Presiden — rating per provinsi realtime</li>
+    <li>Rekomendasi anggaran — data kinerja jadi pertimbangan alokasi anggaran pelatihan</li>
+    <li>Ruang pers digital — wartawan terverifikasi akses data agregat anonim</li>
+    <li>API publik — peneliti dapat akses data anonim</li>
+  </ul>
+
+  <h3>7.9 Ekspansi ke Institusi Lain <span class="tag tag-green">BARU</span></h3>
+  <div class="box box-purple">
+    <strong>Visi jangka panjang:</strong> Report Polis bukan hanya untuk Polri. Arsitektur yang sama — dengan penyesuaian konteks — bisa direplikasi ke seluruh lembaga penegak hukum dan pelayanan publik Indonesia.
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Versi</th><th>Target Institusi</th><th>Timeline</th><th>Penyesuaian Utama</th></tr></thead>
+    <tbody>
+      <tr><td><strong>V1 — Report Polis</strong></td><td>Polri</td><td>Tahun 1–2</td><td>Fokus MVP ini</td></tr>
+      <tr><td><strong>V2 — Report Jaksa</strong></td><td>Kejaksaan Agung</td><td>Tahun 3</td><td>Indikator: waktu penuntutan, transparansi dakwaan, kehadiran sidang</td></tr>
+      <tr><td><strong>V3 — Report Hakim</strong></td><td>Mahkamah Agung</td><td>Tahun 4</td><td>Indikator: konsistensi putusan, ketepatan waktu, aksesibilitas sidang</td></tr>
+      <tr><td><strong>V4 — Report BNN/Imigrasi</strong></td><td>BNN, Imigrasi, Bea Cukai</td><td>Tahun 5</td><td>Indikator layanan khusus masing-masing lembaga</td></tr>
+    </tbody>
+  </table></div>
+  <p>Untuk mendukung ekspansi ini, arsitektur backend sejak awal dirancang modular: setiap lembaga adalah "tenant" tersendiri dengan konfigurasi indikator, SLA, dan dashboard yang bisa diatur tanpa mengubah core system.</p>
+</div>
+
+<!-- 8. ALAT BANTU KINERJA POLISI -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">8</div><h2>Report Polis sebagai Alat Bantu Kinerja Polisi</h2></div>
+  <div class="box box-green">
+    <strong>Filosofi bab ini:</strong> Jika polisi merasa aplikasi ini <em>membantu kerja mereka sehari-hari</em>, bukan hanya mengawasi, resistensi internal akan jauh lebih rendah.
+  </div>
+
+  <h3>8.1 Manajemen Laporan Terpusat</h3>
+  <p>Semua laporan masuk, status, dan deadline ada di satu dashboard. Laporan otomatis ter-assign ke unit yang tepat berdasarkan jenis dan wilayah.</p>
+
+  <h3>8.2 Kalender Tugas & Notifikasi Deadline</h3>
+  <ul class="ul">
+    <li>Setiap laporan masuk otomatis masuk kalender tugas</li>
+    <li>Pengingat bertahap: H-12 jam (notifikasi), H-6 jam (SMS), H-2 jam (telepon ke komandan)</li>
+    <li>Polisi tidak perlu khawatir lupa — sistem yang mengingatkan</li>
+  </ul>
+
+  <h3>8.3 Template Respon Cepat</h3>
+  <p>Polisi tidak perlu mengetik dari nol. Pilih template respon sesuai jenis laporan dan sesuaikan seperlunya. Respon lebih cepat, lebih profesional, lebih konsisten.</p>
+
+  <h3>8.4 Riwayat Interaksi & Konteks Kasus</h3>
+  <p>Saat warga datang ke polsek, polisi bisa melihat riwayat interaksi — apakah pernah lapor sebelumnya, riwayat mediasi, atau catatan penting lainnya. Membantu penilaian awal lebih akurat.</p>
+
+  <h3>8.5 Statistik Kinerja Personal</h3>
+  <ul class="ul">
+    <li>Polisi bisa melihat sendiri: berapa laporan selesai bulan ini, rata-rata waktu respon, tren rating 90 hari</li>
+    <li>Grafik perkembangan — polisi tahu apakah kinerja mereka membaik</li>
+    <li>Motivasi intrinsik yang lebih sehat dibanding tekanan dari atasan semata</li>
+  </ul>
+
+  <h3>8.6 Koordinasi Antar Unit</h3>
+  <p>Laporan yang membutuhkan lintas unit bisa di-assign ke beberapa tim sekaligus. Chat internal antar unit tersedia untuk koordinasi cepat.</p>
+
+  <h3>8.7 Onboarding Polisi</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Tahap</th><th>Proses</th></tr></thead>
+    <tbody>
+      <tr><td>Registrasi</td><td>Masuk menggunakan NRP resmi yang diverifikasi oleh Div TIK Polri</td></tr>
+      <tr><td>Verifikasi</td><td>Div TIK Polri memvalidasi data NRP dengan database SDM Polri</td></tr>
+      <tr><td>Tutorial</td><td>Panduan interaktif 10 menit — cara melihat laporan, merespon, klarifikasi</td></tr>
+      <tr><td>Periode Adaptasi</td><td><strong>30 hari pertama</strong> — rating masuk tetapi tidak mempengaruhi karier. Hanya data pembelajaran.</td></tr>
+      <tr><td>Aktif Penuh</td><td>Setelah 30 hari, sistem berjalan normal dengan semua hak & kewajiban aktif</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>8.8 Hak Klarifikasi & Perlindungan Polisi</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Hak</th><th>Cara Kerja</th></tr></thead>
+    <tbody>
+      <tr><td>Klarifikasi publik</td><td>Balas setiap ulasan negatif — versi polisi tampil berdampingan</td></tr>
+      <tr><td>Banding rating tidak relevan</td><td>Laporkan ke tim independen. Jika terbukti, rating dihapus dengan alasan dipublikasi</td></tr>
+      <tr><td>Mode Situasi Berat</td><td>Saat demo/bencana/operasi nasional — rating dihitung terpisah dengan label konteks</td></tr>
+      <tr><td>Laporan balik warga</td><td>Polisi bisa laporkan warga yang terbukti laporan palsu → akun ditangguhkan, bisa lanjut ke ranah hukum</td></tr>
+      <tr><td>Apresiasi Khusus</td><td>Warga bisa beri "Apresiasi Khusus" untuk polisi yang membantu di luar tugas</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- 9. JAM KERJA & SLA -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">9</div><h2>Jam Kerja & SLA Dinamis per Wilayah <span class="tag tag-green">DIPERBARUI</span></h2></div>
+  <div class="box box-gold">
+    <strong>Penyempurnaan V5:</strong> SLA di V4 menggunakan flat rate yang tidak adil untuk daerah terpencil. V5 menggunakan SLA berbasis kapasitas wilayah — Polsek di Papua tidak bisa diperlakukan sama dengan Polsek di Jakarta Pusat.
+  </div>
+
+  <h3>Klasifikasi Wilayah & SLA</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Kategori Wilayah</th><th>Kriteria</th><th>SLA Prioritas</th><th>SLA Umum</th></tr></thead>
+    <tbody>
+      <tr><td><span class="b b-red">Tier 1 — Perkotaan</span></td><td>Kota besar, internet stabil, personel lengkap</td><td>1 jam</td><td>24 jam kerja</td></tr>
+      <tr><td><span class="b b-gold">Tier 2 — Semi-Urban</span></td><td>Kota kabupaten, internet terbatas, personel cukup</td><td>3 jam</td><td>48 jam kerja</td></tr>
+      <tr><td><span class="b b-blue">Tier 3 — Terpencil (3T)</span></td><td>Daerah terluar, terdepan, tertinggal, sinyal buruk</td><td>12 jam</td><td>72 jam kerja</td></tr>
+      <tr><td><span class="b b-gray">Tier Darurat</span></td><td>Kondisi bencana alam / konflik aktif</td><td>Mode Situasi Berat aktif — SLA dihitung setelah kondisi normal</td><td>—</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Mekanisme Klasifikasi</h3>
+  <ul class="ul">
+    <li>Klasifikasi tier ditentukan oleh tim independen (BPS + Kominfo + Polri) berdasarkan data infrastruktur nasional</li>
+    <li>Ditinjau setiap 6 bulan — wilayah yang berkembang bisa naik tier</li>
+    <li>Polsek bisa mengajukan peninjauan tier jika kondisi berubah (misal: bencana, konflik)</li>
+    <li>Klasifikasi tier ditampilkan transparan di profil publik setiap Polsek</li>
+  </ul>
+
+  <h3>Sistem Jam Operasional</h3>
+  <ul class="ul">
+    <li>Setiap kantor polisi wajib mengisi <strong>jam operasional resmi</strong> — ditampilkan transparan ke warga</li>
+    <li>Label <strong>"Sedang Piket"</strong> atau <strong>"Di Luar Jam Dinas"</strong> ditampilkan realtime</li>
+    <li>Jam operasional diverifikasi komandan unit, diperbarui setiap bulan</li>
+  </ul>
+
+  <h3>Konsekuensi Melewati SLA</h3>
+  <ul class="ul">
+    <li>SLA terlewat → notifikasi otomatis ke komandan unit (bukan langsung ke publik)</li>
+    <li>SLA terlewat 2x berturut-turut → masuk catatan dashboard pimpinan Polres</li>
+    <li>SLA terlewat 5x dalam sebulan → sistem merekomendasikan pelatihan manajemen respon</li>
+    <li>Bukan sanksi langsung — data ini mempengaruhi evaluasi kinerja berkala</li>
+  </ul>
+</div>
+
+<!-- 10. MODERASI & RUBRIK -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">10</div><h2>Moderasi Konten & Rubrik Laporan Valid <span class="tag tag-green">DIPERBARUI</span></h2></div>
+
+  <h3>10.1 Rubrik Laporan Valid vs Tidak Valid</h3>
+  <div class="box box-blue">
+    <strong>Penyempurnaan V5:</strong> V4 tidak mendefinisikan secara konkret apa yang membuat laporan valid atau tidak. V5 menetapkan rubrik yang jelas — warga tahu apa yang bisa dilaporkan, dan tim verifikasi punya standar objektif.
+  </div>
+  <div class="rubrik-grid">
+    <div class="rubrik-card rubrik-valid">
+      <div class="rubrik-label">✅ Laporan Valid</div>
+      <ul class="rubrik-list">
+        <li>Ada bukti konkret (foto, video, audio, dokumen)</li>
+        <li>Kejadian spesifik (waktu, tempat, nama/NRP jika diketahui)</li>
+        <li>Terkait layanan kepolisian yang bisa diverifikasi</li>
+        <li>Bukan laporan duplikat dari insiden yang sama</li>
+        <li>Pelapor tidak memiliki konflik kepentingan langsung yang tersembunyi</li>
+        <li>Bahasa laporan mendeskripsikan kejadian (bukan opini/kata-kata kasar semata)</li>
+      </ul>
+    </div>
+    <div class="rubrik-card rubrik-invalid">
+      <div class="rubrik-label">✗ Laporan Tidak Valid</div>
+      <ul class="rubrik-list">
+        <li>Tidak ada bukti apapun, hanya klaim lisan</li>
+        <li>Tidak jelas siapa/kapan/di mana kejadian</li>
+        <li>Berisi ujaran kebencian, SARA, atau serangan personal</li>
+        <li>Laporan duplikat dari insiden yang sudah ada</li>
+        <li>Terbukti laporan balas dendam atau fitnah</li>
+        <li>Topik di luar kewenangan atau tugas kepolisian</li>
+      </ul>
+    </div>
+  </div>
+
+  <h3>10.2 Protokol Deadlock Tim Verifikasi</h3>
+  <p>Jika tim verifikasi independen tidak mencapai konsensus dalam 2 jam:</p>
+  <ol class="ol">
+    <li>Laporan masuk status "Dalam Tinjauan Khusus" — tidak tampil publik, tidak bisa ditolak sepihak</li>
+    <li>Eskalasi ke Ombudsman RI dalam 24 jam untuk keputusan akhir</li>
+    <li>Ombudsman memutuskan dalam 5×24 jam dengan alasan tertulis</li>
+    <li>Keputusan Ombudsman final dan tercatat di blockchain</li>
+  </ol>
+
+  <h3>10.3 Moderasi Konten 3 Lapis</h3>
+  <h4>Lapis 1 — AI Otomatis (&lt;5 detik)</h4>
+  <ul class="ul">
+    <li>Scan dengan Google Vision SafeSearch API + NudeNet</li>
+    <li>Langsung diblokir: nudity, gore berlebihan, konten anak (CSAM)</li>
+  </ul>
+  <h4>Lapis 2 — Tim Verifikasi Manusia (maks 2 jam)</h4>
+  <ul class="ul">
+    <li>Konten ambigu → review manual</li>
+    <li>Konten kekerasan relevan hukum → lolos dengan blur + label 18+</li>
+    <li>Ditolak → notifikasi ke pelapor dengan alasan tertulis + opsi banding</li>
+  </ul>
+  <h4>Lapis 3 — Community Flagging</h4>
+  <ul class="ul">
+    <li>5 user berbeda flag konten yang sama dalam 30 menit → disembunyikan sementara sambil review ulang</li>
+  </ul>
+
+  <div class="tw" style="margin-top:16px;"><table>
+    <thead><tr><th>Jenis Konten</th><th>Tindakan</th><th>Eskalasi</th></tr></thead>
+    <tbody>
+      <tr><td>Nudity / pornografi</td><td>Hapus permanen + akun diblokir</td><td>Lapor ke Bareskrim</td></tr>
+      <tr><td>Gore berlebihan tanpa nilai bukti</td><td>Hapus + peringatan akun</td><td>Blokir jika berulang</td></tr>
+      <tr><td>Gore sebagai bukti kekerasan</td><td>Lolos dengan blur + label 18+</td><td>—</td></tr>
+      <tr><td>Konten anak (CSAM)</td><td>Hapus permanen + akun diblokir</td><td>Auto lapor ke Bareskrim + KPAI</td></tr>
+      <tr><td>Deepfake terdeteksi</td><td>Karantina + investigasi tim</td><td>Terbukti → blokir + pidana</td></tr>
+      <tr><td>Ujaran kebencian / SARA</td><td>Hapus + akun ditangguhkan</td><td>Lapor ke Kominfo jika masif</td></tr>
+      <tr><td>Laporan palsu terbukti</td><td>Poin dipangkas + akun ditandai</td><td>3x laporan palsu → akun diblokir permanen</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- 11. ANTI-MANIPULASI -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">11</div><h2>Skema Anti-Manipulasi + Sunset Clause (Revisi) <span class="tag tag-green">DIPERBARUI</span></h2></div>
+
+  <h3>11.1 Sistem Anti-Bot Berlapis</h3>
+  <div class="box box-red">
+    <strong>Penyempurnaan V5:</strong> V4 mengandalkan KTP + face recognition yang bisa disiasati dengan KTP palsu atau jasa face-spoof. V5 menambahkan lapisan teknis yang jauh lebih sulit ditembus.
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Lapis</th><th>Mekanisme</th><th>Fungsi</th></tr></thead>
+    <tbody>
+      <tr><td>1 — Identitas</td><td>KTP + face recognition liveness (gerakan kepala, kedip mata)</td><td>Verifikasi manusia nyata, bukan foto</td></tr>
+      <tr><td>2 — Device</td><td>Device fingerprinting (hardware ID, sensor pattern)</td><td>1 perangkat tidak bisa daftarkan banyak akun meski dengan KTP berbeda</td></tr>
+      <tr><td>3 — Behavioral</td><td>Analisis kecepatan ketik, pola scroll, waktu antar-klik</td><td>Deteksi pola bot tanpa mengganggu pengguna biasa</td></tr>
+      <tr><td>4 — Network</td><td>Deteksi VPN/proxy massal, rate limiting per IP range</td><td>Blokir serangan koordinasi dari lokasi yang sama</td></tr>
+      <tr><td>5 — Temporal</td><td>Cooling down per objek laporan, batas laporan per hari</td><td>Mencegah flood rating ke satu target dalam waktu singkat</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>11.2 Sistem 3 Kunci</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Kunci</th><th>Pemegang</th><th>Fungsi</th></tr></thead>
+    <tbody>
+      <tr><td>Kunci Server Data Utama</td><td>Polri (Div TIK)</td><td>Operasional harian. Tidak bisa hapus rating tanpa panel persetujuan.</td></tr>
+      <tr><td>Kunci Backup & Audit</td><td>Ombudsman RI + BSSN</td><td>Backup setiap 10 menit. Perubahan data tanpa panel → peringatan publik otomatis.</td></tr>
+      <tr><td>Kunci Penghapusan Rating</td><td>Panel 3 orang (Polri, Ombudsman, Kompolnas)</td><td>Hapus hanya jika disetujui min. 2 dari 3. Alasan wajib dipublikasi.</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>11.3 Protokol Konsensus Data Antar Server</h3>
+  <div class="box box-purple">
+    <strong>Penyempurnaan V5:</strong> V4 belum mengatur apa yang terjadi jika data di tiga server (Polri, Ombudsman, BSSN) tidak sinkron akibat latency atau gangguan jaringan.
+  </div>
+  <ul class="ul">
+    <li><strong>Sumber kebenaran utama:</strong> Data Ombudsman + BSSN adalah sumber kebenaran (authority). Server Polri adalah replica dengan hak operasional.</li>
+    <li><strong>Mekanisme sinkronisasi:</strong> Protokol RAFT consensus — jika 2 dari 3 node setuju pada satu nilai, nilai tersebut yang berlaku</li>
+    <li><strong>Deteksi fork:</strong> Jika terdeteksi perbedaan data &gt;0.1% antara node dalam 1 menit → sistem otomatis masuk mode read-only sambil investigasi</li>
+    <li><strong>Transparansi:</strong> Status sinkronisasi ketiga server ditampilkan di dashboard publik secara realtime</li>
+  </ul>
+
+  <h3>11.4 Sunset Clause — Revisi Kritis</h3>
+  <div class="box box-red">
+    <strong>Revisi kritis dari V4:</strong> Klausul rilis data publik di V4 berpotensi membahayakan pelapor. V5 memisahkan dengan tegas: data apa yang boleh dirilis dan apa yang TIDAK PERNAH boleh dirilis dalam kondisi apapun.
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Data</th><th>Jika Sunset Clause Aktif</th><th>Alasan</th></tr></thead>
+    <tbody>
+      <tr><td>Identitas pelapor</td><td><strong>TIDAK PERNAH dirilis</strong></td><td>Keselamatan jiwa lebih penting dari transparansi apapun</td></tr>
+      <tr><td>Data pribadi anggota Polri</td><td><strong>TIDAK PERNAH dirilis individual</strong></td><td>PDPL compliance, keselamatan anggota</td></tr>
+      <tr><td>Rating agregat institusi</td><td>✅ Dirilis ke server publik Ombudsman</td><td>Data ini sudah bersifat publik</td></tr>
+      <tr><td>Log akses identitas (siapa yang buka)</td><td>✅ Dirilis ke server publik Ombudsman</td><td>Bukti manipulasi yang diperlukan publik</td></tr>
+      <tr><td>Percakapan & keputusan panel</td><td>✅ Dirilis ke media terdaftar</td><td>Akuntabilitas keputusan panel pengawas</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>Trigger Sunset Clause:</strong> Blockchain mendeteksi manipulasi sistemik (&gt;5% data berubah tanpa panel dalam 24 jam). Data yang diizinkan otomatis dirilis ke server publik Ombudsman dan disebarkan ke media terdaftar.</p>
+
+  <h3>11.5 Jalur Banding untuk Warga</h3>
+  <p>Jika laporan ditolak tim verifikasi, warga dapat mengajukan banding ke Ombudsman langsung dari dalam aplikasi. Ombudsman wajib merespons dalam 5×24 jam dengan alasan tertulis.</p>
+</div>
+
+<!-- 12. LEMBAGA PENGAWAS -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">12</div><h2>Lembaga Pengawas & Pihak Terlibat</h2></div>
+  <div class="tw"><table>
+    <thead><tr><th>Lembaga</th><th>Peran Utama</th></tr></thead>
+    <tbody>
+      <tr><td>Polri (Div TIK)</td><td>Operator teknis, pelaksana operasional harian</td></tr>
+      <tr><td>Ombudsman RI</td><td>Verifikasi laporan, audit data, pegang backup, terima banding warga, sumber kebenaran data</td></tr>
+      <tr><td>Kompolnas</td><td>Awasi kebijakan rating, akses log identitas, terima notifikasi kebocoran, anggota panel 3 kunci</td></tr>
+      <tr><td>BSSN</td><td>Audit keamanan & enkripsi setiap 3 bulan, pegang kunci backup bersama Ombudsman</td></tr>
+      <tr><td>Komnas HAM</td><td>Lindungi pelapor dari intimidasi, terima laporan darurat, referral dari tombol "Butuh Dukungan"</td></tr>
+      <tr><td>LBH (jaringan nasional)</td><td>Terima referral langsung dari tombol "Saya Ingin Gugat Secara Hukum" dalam app</td></tr>
+      <tr><td>KemenPANRB</td><td>Server mirror & kepatuhan standar pelayanan publik nasional</td></tr>
+      <tr><td>Kejaksaan Agung</td><td>Tuntut oknum yang manipulasi data atau bocorkan identitas pelapor</td></tr>
+      <tr><td>DPR RI Komisi III</td><td>Pengawasan politik, akses dashboard, panggil Kapolri jika sistem tidak berjalan</td></tr>
+      <tr><td>KPAI</td><td>Menerima eskalasi otomatis laporan yang melibatkan anak</td></tr>
+      <tr><td>Media massa terverifikasi</td><td>Dapat ringkasan mingguan + siaran pers saat ada laporan prioritas + penerima data jika Sunset Clause aktif</td></tr>
+      <tr><td>Tim verifikasi independen</td><td>5–7 orang (akademisi, jurnalis, tokoh) verifikasi laporan — dibayar APBN, bukan Polri</td></tr>
+      <tr><td>BPS + Kominfo</td><td>Penetapan dan peninjauan klasifikasi tier wilayah untuk SLA dinamis</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- 13. IMPLEMENTASI -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">13</div><h2>Rencana Implementasi Bertahap</h2></div>
+  <div class="tl">
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-phase">Bulan 1–3 · Pilot MVP</div>
+      <div class="tl-title">1 kota — Yogyakarta atau Surabaya</div>
+      <div class="tl-desc">F1, F3, F6, F8 + onboarding polisi + edukasi warga + moderasi konten dasar + program Duta Polisi perdana + rekrutmen tim verifikasi independen</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-phase">Bulan 4–6 · Perluasan I</div>
+      <div class="tl-title">5 kota besar</div>
+      <div class="tl-desc">F2, F4, F5, F7 + alat bantu kinerja polisi + SLA dinamis per tier wilayah + hak klarifikasi polisi + jalur hukum terintegrasi (LBH)</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-phase">Bulan 7–9 · Perluasan II</div>
+      <div class="tl-title">Semua ibu kota provinsi</div>
+      <div class="tl-desc">Moderasi konten penuh, mediasi online, integrasi ETLE & SIM online, aksesibilitas difabel, laporan via SMS Gateway, sistem gamifikasi anti-eksploitasi aktif</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-phase">Bulan 10–12 · Nasional</div>
+      <div class="tl-title">Seluruh Indonesia</div>
+      <div class="tl-desc">Fitur AI awal, gamifikasi lanjutan, dashboard DPR & Presiden, piagam institusi terbaik pertama, evaluasi model bisnis Tahun 1</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-phase">Tahun ke-2 · Versi 2.0</div>
+      <div class="tl-title">Nasional penuh + persiapan ekspansi</div>
+      <div class="tl-desc">Blockchain lengkap, API publik peneliti, penghargaan publik tahunan pertama, evaluasi KPI Tahun 1, mulai desain arsitektur modular untuk Report Jaksa</div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-dot"></div>
+      <div class="tl-phase">Tahun ke-3 · Ekspansi</div>
+      <div class="tl-title">Report Jaksa — Pilot</div>
+      <div class="tl-desc">Replikasi arsitektur ke Kejaksaan Agung dengan penyesuaian indikator. Mulai studi kelayakan Report Hakim.</div>
+    </div>
+  </div>
+</div>
+
+<!-- 14. KPI -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">14</div><h2>KPI & Indikator Keberhasilan</h2></div>
+  <div class="kpi-grid">
+    <div class="kpi-card">
+      <div class="kpi-val">1 Jt</div>
+      <div class="kpi-label">Pengguna aktif target Tahun 1</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">10 Jt</div>
+      <div class="kpi-label">Pengguna aktif target Tahun 3</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">&lt;48 Jam</div>
+      <div class="kpi-label">Rata-rata respon Tier 1 target Tahun 1</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">+0.5 ⭐</div>
+      <div class="kpi-label">Kenaikan rata-rata rating nasional Tahun 1</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">+30%</div>
+      <div class="kpi-label">Kepercayaan publik ke Polri target Tahun 3</div>
+    </div>
+    <div class="kpi-card">
+      <div class="kpi-val">&lt;2%</div>
+      <div class="kpi-label">Target laporan palsu dari total laporan Tahun 3</div>
+    </div>
+  </div>
+  <div class="tw" style="margin-top:16px;"><table>
+    <thead><tr><th>Indikator</th><th>Target Tahun 1</th><th>Target Tahun 3</th><th>Cara Ukur</th></tr></thead>
+    <tbody>
+      <tr><td>Pengguna aktif bulanan</td><td>1 juta</td><td>10 juta</td><td>Data internal aplikasi</td></tr>
+      <tr><td>Laporan valid per bulan</td><td>10.000</td><td>100.000</td><td>Log verifikasi tim independen</td></tr>
+      <tr><td>Rata-rata rating nasional (institusi)</td><td>Naik 0.5 bintang</td><td>Naik 1.5 bintang</td><td>Dashboard agregat</td></tr>
+      <tr><td>Waktu respon Tier 1 (perkotaan)</td><td>&lt;48 jam</td><td>&lt;12 jam</td><td>Log SLA aplikasi</td></tr>
+      <tr><td>Waktu respon Tier 3 (terpencil)</td><td>&lt;5 hari</td><td>&lt;3 hari</td><td>Log SLA aplikasi</td></tr>
+      <tr><td>Kepercayaan publik ke Polri</td><td>Naik 10%</td><td>Naik 30%</td><td>Survei independen tahunan</td></tr>
+      <tr><td>Polsek dengan rating &gt;4.0</td><td>40% Polsek</td><td>70% Polsek</td><td>Data rating agregat institusi</td></tr>
+      <tr><td>Laporan palsu</td><td>&lt;5% dari total</td><td>&lt;2% dari total</td><td>Log banding & verifikasi</td></tr>
+      <tr><td>Adopsi Duta Polisi</td><td>50 Duta Polisi aktif</td><td>500 Duta Polisi aktif</td><td>Program Duta Polisi</td></tr>
+      <tr><td>Keberlanjutan finansial</td><td>Rp 5M/bulan dari diversifikasi</td><td>Break-even non-APBN</td><td>Laporan keuangan program</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- 15. ROADMAP HUKUM -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">15</div><h2>Roadmap Hukum & Regulasi</h2></div>
+  <div class="box box-gold">
+    <strong>Mengapa ini krusial:</strong> Tanpa payung hukum yang kuat, aplikasi ini bisa dimatikan kapan saja oleh pihak yang merasa dirugikan.
+  </div>
+  <div class="hukum-grid">
+    <div class="hukum-card">
+      <div class="hukum-step">Fondasi yang Ada</div>
+      <div class="hukum-title">Regulasi Eksisting</div>
+      <div class="hukum-desc">UU Keterbukaan Informasi Publik, UU Pelayanan Publik, UU PDP No. 27/2022, UU Disabilitas No. 8/2016, UU Perlindungan Saksi & Korban</div>
+    </div>
+    <div class="hukum-card">
+      <div class="hukum-step">Yang Perlu Dibuat</div>
+      <div class="hukum-title">Regulasi Baru</div>
+      <div class="hukum-desc">Perpres sistem rating layanan publik digital, Perkap yang mengikat rating ke sistem karier, Peraturan BSSN tentang private blockchain untuk lembaga negara</div>
+    </div>
+    <div class="hukum-card">
+      <div class="hukum-step">Perlindungan</div>
+      <div class="hukum-title">Payung Whistleblower</div>
+      <div class="hukum-desc">Penguatan UU Perlindungan Saksi & Korban untuk mencakup pelapor digital anonim secara eksplisit, termasuk perlindungan dari gugatan SLAPP (Strategic Lawsuit Against Public Participation)</div>
+    </div>
+  </div>
+  <h3>Urutan Langkah Regulasi</h3>
+  <ol class="ol">
+    <li><strong>Fase 1 (sebelum pilot):</strong> Perkap Kapolri yang mengizinkan uji coba rating sistem di 1 kota + MOU dengan Ombudsman dan BSSN</li>
+    <li><strong>Fase 2 (setelah pilot berhasil):</strong> Perpres yang mewajibkan sistem rating di semua layanan publik Polri</li>
+    <li><strong>Fase 3 (nasional):</strong> UU atau Perpu yang mengintegrasikan rating ke sistem kepangkatan Polri secara resmi</li>
+    <li><strong>Jangka panjang:</strong> Jadikan model ini standar untuk lembaga penegak hukum lain</li>
+    <li><strong>Perlindungan anti-SLAPP:</strong> Regulasi yang mencegah polisi atau institusi menggugat warga yang melapor dengan itikad baik meski laporan ternyata tidak terbukti</li>
+  </ol>
+</div>
+
+<!-- 16. ARSITEKTUR & BIAYA -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">16</div><h2>Arsitektur Teknis & Estimasi Biaya</h2></div>
+
+  <h3>Teknologi yang Direkomendasikan</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Komponen</th><th>Teknologi</th></tr></thead>
+    <tbody>
+      <tr><td>Backend</td><td>Microservices modular (Go / Python / Node.js) — dirancang untuk multi-tenant ekspansi institusi</td></tr>
+      <tr><td>Database</td><td>PostgreSQL + Redis (cache realtime)</td></tr>
+      <tr><td>Storage file</td><td>MinIO / S3 dengan enkripsi AES-256</td></tr>
+      <tr><td>Blockchain</td><td>Hyperledger Fabric (private consortium, 3 node: Polri + Ombudsman + BSSN)</td></tr>
+      <tr><td>Konsensus</td><td>Protokol RAFT untuk sinkronisasi data antar 3 server dengan mode read-only otomatis saat fork</td></tr>
+      <tr><td>Mobile</td><td>Flutter / React Native (Android & iOS)</td></tr>
+      <tr><td>SMS Gateway</td><td>Twilio / Nexmo dengan failover ke provider lokal (Infobip Indonesia) — lihat spesifikasi Bab 16.1</td></tr>
+      <tr><td>Hosting</td><td>Hybrid: server Polri + mirror BSSN & KemenPANRB</td></tr>
+      <tr><td>Anti-bot</td><td>Custom behavioral analysis engine + device fingerprinting (FingerprintJS Pro) + Cloudflare Bot Management</td></tr>
+      <tr><td>Aksesibilitas</td><td>WCAG 2.1 AA — screen reader, kontras tinggi, bahasa isyarat AI</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>16.1 Spesifikasi SMS Gateway</h3>
+  <div class="box box-blue">
+    <strong>Penyempurnaan V5:</strong> V4 menyebut laporan via SMS tapi tidak ada spesifikasi teknis. V5 mendefinisikan format, enkripsi, dan alur lengkap.
+  </div>
+  <div class="tw"><table>
+    <thead><tr><th>Aspek</th><th>Spesifikasi</th></tr></thead>
+    <tbody>
+      <tr><td>Nomor tujuan</td><td>Satu nomor nasional (1 nomor yang sama di seluruh Indonesia, bebas pulsa/gratis)</td></tr>
+      <tr><td>Format SMS laporan</td><td><code>LAPOR [KODE_POLSEK] [DESKRIPSI SINGKAT]</code><br>Contoh: <code>LAPOR YK001 PUNGLI DI POLSEK GEDONGTENGEN 12 JAN JAM 10 PAGI</code></td></tr>
+      <tr><td>Verifikasi identitas</td><td>NIK diminta via SMS balik (enkripsi sisi server). SMS tidak menyimpan NIK di database provider.</td></tr>
+      <tr><td>Enkripsi</td><td>End-to-end untuk NIK: dikirim terpisah dari konten laporan, langsung dienkripsi AES-256 saat masuk server</td></tr>
+      <tr><td>Siapa yang input ke sistem</td><td>Tim entry data yang sudah diverifikasi (bukan operator otomatis) — memastikan akurasi dan konteks</td></tr>
+      <tr><td>Konfirmasi ke pelapor</td><td>SMS balik: "Laporan Anda diterima. Kode: [ID]. Cek status: lapor.go.id/[ID]"</td></tr>
+      <tr><td>Anonimitas</td><td>Nomor HP pelapor disamarkan dari sistem utama — hanya tim entry yang melihat, langsung dihapus setelah laporan masuk</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Keamanan Prioritas</h3>
+  <ul class="ul">
+    <li>Verifikasi akun: API Dukcapil + face recognition liveness + device fingerprinting</li>
+    <li>Enkripsi identitas: AES-256, key sharding antara Polri, Ombudsman, BSSN</li>
+    <li>Anti-DDoS: Cloudflare + rate limiting berlapis</li>
+    <li>Watermark digital di setiap media yang diupload</li>
+    <li>Audit keamanan eksternal setiap 3 bulan oleh BSSN</li>
+  </ul>
+
+  <h3>Tim & Biaya</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Item</th><th>Detail</th><th>Biaya Estimasi</th></tr></thead>
+    <tbody>
+      <tr><td>Tim pengembangan</td><td>14–17 orang (PM, Backend, Mobile, DB, Security, UX, QA, DevOps, Moderasi, SMS Gateway)</td><td>Rp 3–4 miliar (6 bulan)</td></tr>
+      <tr><td>Konsultan perancangan</td><td>3 bulan, termasuk kajian hukum awal & desain konsensus data</td><td>Rp 400 juta</td></tr>
+      <tr><td>Infrastruktur pilot 1 tahun</td><td>Server, storage, CDN, backup, SMS Gateway</td><td>Rp 600 juta</td></tr>
+      <tr><td>Moderasi konten AI & tim</td><td>API + tim moderasi manusia + behavioral analysis engine</td><td>Rp 200 juta/tahun</td></tr>
+      <tr><td>Pelatihan & sosialisasi</td><td>Onboarding polisi + edukasi warga + program Duta Polisi</td><td>Rp 300 juta</td></tr>
+      <tr><td colspan="2"><strong>Total MVP</strong></td><td><strong>Rp 4,5–5,5 miliar</strong></td></tr>
+      <tr><td colspan="2"><em>Operasional bulanan (setelah nasional)</em></td><td><em>Rp 2–3 miliar/bulan</em></td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- 17. MODEL BISNIS -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">17</div><h2>Model Bisnis & Keberlanjutan Finansial <span class="tag tag-green">BAB BARU</span></h2></div>
+  <div class="box box-gold">
+    <strong>Penyempurnaan kritis V5:</strong> V4 hanya menyebut APBN & CSR tanpa proyeksi konkret. Tanpa model bisnis yang jelas, aplikasi ini rentan dimatikan kapan saja melalui pemangkasan anggaran. V5 mendefinisikan jalur pendanaan diversifikasi yang realistis.
+  </div>
+
+  <h3>Prinsip Dasar</h3>
+  <ul class="ul">
+    <li>Aplikasi ini <strong>tidak boleh bergantung lebih dari 40% pada APBN satu kementerian</strong> di Tahun ke-3 — diversifikasi sumber dana adalah ketahanan politik</li>
+    <li>Tidak ada iklan yang mempengaruhi konten atau moderasi</li>
+    <li>Tidak ada monetisasi data pengguna individu</li>
+    <li>Model "freemium" untuk fitur non-kritis boleh diterapkan ke pengguna institusi (bukan warga)</li>
+  </ul>
+
+  <h3>Jalur Pendanaan</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Sumber</th><th>Mekanisme</th><th>Estimasi Kontribusi</th><th>Timeline</th></tr></thead>
+    <tbody>
+      <tr><td><strong>APBN Polri</strong></td><td>Program peningkatan pelayanan publik — line item anggaran rutin</td><td>Rp 3–5M/bulan</td><td>Mulai Tahun 1</td></tr>
+      <tr><td><strong>APBN KemenPANRB</strong></td><td>Program digitalisasi layanan publik nasional</td><td>Rp 1–2M/bulan</td><td>Mulai Tahun 1</td></tr>
+      <tr><td><strong>CSR BUMN</strong></td><td>BRI, BNI, Telkom, PLN — program tata kelola & transparansi</td><td>Rp 500jt–1M/bulan</td><td>Tahun 1–2</td></tr>
+      <tr><td><strong>Hibah internasional</strong></td><td>UNODC, Transparency International, USAID — program anti-korupsi & reformasi kepolisian</td><td>USD 500k–2M (satu kali)</td><td>Tahun 1–2</td></tr>
+      <tr><td><strong>API Peneliti</strong></td><td>Universitas dan lembaga riset bayar biaya akses data anonim agregat</td><td>Rp 50–200jt/tahun</td><td>Tahun 2+</td></tr>
+      <tr><td><strong>Dashboard Premium Institusi</strong></td><td>Fitur analytics lanjutan untuk KemenPANRB, DPR, Pemda yang ingin data lebih dalam</td><td>Rp 200–500jt/tahun</td><td>Tahun 2+</td></tr>
+      <tr><td><strong>Pelatihan & Sertifikasi</strong></td><td>Polsek/Polres yang ingin meningkatkan rating bisa akses modul pelatihan premium</td><td>Rp 100–300jt/tahun</td><td>Tahun 3+</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Proyeksi Finansial</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Tahun</th><th>Total Pengeluaran/Bulan</th><th>Total Pemasukan/Bulan</th><th>Status</th></tr></thead>
+    <tbody>
+      <tr><td>Tahun 1</td><td>Rp 2–3 miliar</td><td>Rp 4–8 miliar (APBN + CSR)</td><td><span class="b b-green">Surplus — investasi cadangan</span></td></tr>
+      <tr><td>Tahun 2</td><td>Rp 2,5–3,5 miliar</td><td>Rp 5–9 miliar (diversifikasi mulai)</td><td><span class="b b-green">Surplus stabil</span></td></tr>
+      <tr><td>Tahun 3</td><td>Rp 3–4 miliar</td><td>Rp 6–10 miliar (non-APBN ≥ 40%)</td><td><span class="b b-blue">Berkelanjutan mandiri parsial</span></td></tr>
+      <tr><td>Tahun 5</td><td>Rp 4–5 miliar</td><td>Rp 8–15 miliar (ekspansi multi-institusi)</td><td><span class="b b-green">Mandiri finansial</span></td></tr>
+    </tbody>
+  </table></div>
+  <div class="box box-green" style="margin-top:12px;">
+    Biaya MVP Rp 4,5–5,5 miliar setara 0.005% dari anggaran Polri 2024 (Rp 112 triliun). Ini investasi yang bisa membuktikan nilainya dalam 6 bulan pertama pilot.
+  </div>
+</div>
+
+<!-- 18. STRATEGI RESISTENSI & DUTA POLISI -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">18</div><h2>Strategi Resistensi & Program Duta Polisi <span class="tag tag-green">BAB BARU</span></h2></div>
+  <div class="box box-red">
+    <strong>Penyempurnaan kritis V5:</strong> V4 tidak memiliki strategi jika Polri menolak, memboikot, atau mensabotase sistem dari dalam. V5 memiliki skenario lengkap beserta responnya, dan strategi adopsi terkuat: Program Duta Polisi.
+  </div>
+
+  <h3>18.1 Skenario Resistensi & Respons Konkret</h3>
+  <div class="scenario-grid">
+    <div class="scenario-card resist">
+      <div class="scenario-icon">🟡</div>
+      <div class="scenario-label resist">Skenario Kuning · Resistensi Pasif</div>
+      <div class="scenario-title">Polri diam-diam tidak mendukung sosialisasi</div>
+      <div class="scenario-resp"><strong>Respons:</strong> Kampanye langsung ke masyarakat via media sosial. Libatkan DPR Komisi III untuk mendorong Kapolri. Manfaatkan polisi yang sudah jadi Duta Polisi sebagai suara internal yang legitim.</div>
+    </div>
+    <div class="scenario-card attack">
+      <div class="scenario-icon">🔴</div>
+      <div class="scenario-label attack">Skenario Merah · Sabotase Teknis</div>
+      <div class="scenario-title">Div TIK Polri memanipulasi atau mematikan server</div>
+      <div class="scenario-resp"><strong>Respons:</strong> Protokol konsensus RAFT otomatis mendeteksi anomali → mode read-only aktif. Server Ombudsman dan BSSN tetap beroperasi. Sunset Clause aktif jika manipulasi &gt;5%. Kejaksaan Agung langsung menerima notifikasi untuk proses pidana.</div>
+    </div>
+    <div class="scenario-card attack">
+      <div class="scenario-icon">🔴</div>
+      <div class="scenario-label attack">Skenario Merah · Penolakan Regulasi</div>
+      <div class="scenario-title">Kapolri mengeluarkan Perkap yang melarang sistem rating</div>
+      <div class="scenario-resp"><strong>Respons:</strong> App tetap beroperasi sebagai platform warga independen (bukan sistem internal Polri) — seperti Google Maps review. DPR Komisi III dapat memanggil Kapolri. Ombudsman RI bisa menyatakan Perkap tersebut bertentangan dengan UU Pelayanan Publik.</div>
+    </div>
+    <div class="scenario-card neutral">
+      <div class="scenario-icon">🔵</div>
+      <div class="scenario-label neutral">Skenario Biru · Negosiasi</div>
+      <div class="scenario-title">Polri minta perubahan signifikan sebagai syarat kerjasama</div>
+      <div class="scenario-resp"><strong>Respons:</strong> Siapkan daftar fitur yang bisa dinegosiasikan (periode adaptasi diperpanjang, SLA dilonggarkan) vs yang tidak bisa diubah (proteksi pelapor, sistem 3 kunci, Sunset Clause). Semua negosiasi dilakukan di hadapan Ombudsman sebagai saksi.</div>
+    </div>
+    <div class="scenario-card resist">
+      <div class="scenario-icon">🟡</div>
+      <div class="scenario-label resist">Skenario Kuning · Propam Memboikot</div>
+      <div class="scenario-title">Propam menolak menindaklanjuti laporan dari sistem</div>
+      <div class="scenario-resp"><strong>Respons:</strong> Laporan dari sistem yang tidak ditindaklanjuti Propam otomatis diteruskan ke Kompolnas dan dashboard DPR. Data ini menjadi bukti kuat dalam rapat DPR berikutnya. Warga juga diberitahu status laporan mereka secara transparan.</div>
+    </div>
+    <div class="scenario-card neutral">
+      <div class="scenario-icon">🔵</div>
+      <div class="scenario-label neutral">Skenario Biru · Serangan Hukum SLAPP</div>
+      <div class="scenario-title">Oknum menggugat pengelola app atau pelapor secara perdata/pidana</div>
+      <div class="scenario-resp"><strong>Respons:</strong> Tim LBH yang sudah terintegrasi memberikan pendampingan hukum gratis. Kasus SLAPP dipublikasikan sebagai laporan tersendiri. Regulasi anti-SLAPP yang sedang didorong menjadi tameng jangka panjang.</div>
+    </div>
+  </div>
+
+  <h3>18.2 Program Duta Polisi — Strategi Adopsi Terkuat</h3>
+  <div class="box box-green">
+    <strong>Ide inti:</strong> Cara paling efektif mengubah narasi "app yang mengawasi polisi" menjadi "app yang merayakan polisi terbaik" adalah dengan membuat polisi-polisi terbaik itu sendiri yang bersuara. Ini disebut internal brand ambassador.
+  </div>
+
+  <div class="duta-wrap">
+    <div class="duta-card">
+      <div class="duta-icon">🏆</div>
+      <div class="duta-title">Seleksi Duta</div>
+      <div class="duta-desc">Polisi dengan rating institusi tertinggi di kota masing-masing diundang jadi Duta Polisi pertama. Seleksi transparan berbasis data, bukan penunjukan atasan.</div>
+    </div>
+    <div class="duta-card">
+      <div class="duta-icon">📢</div>
+      <div class="duta-title">Peran Duta</div>
+      <div class="duta-desc">Jadi wajah kampanye app di media sosial & media nasional. Ceritakan pengalaman mereka: bagaimana rating membantu mereka tahu apa yang perlu diperbaiki.</div>
+    </div>
+    <div class="duta-card">
+      <div class="duta-icon">🎁</div>
+      <div class="duta-title">Keuntungan Duta</div>
+      <div class="duta-desc">Diundang dialog langsung dengan Kapolri. Profil dipampang di halaman utama app. Sertifikat Duta Polisi Nasional. Dipertimbangkan untuk promosi jabatan.</div>
+    </div>
+  </div>
+
+  <h3>Bagaimana Program Duta Menutup Resistensi</h3>
+  <div class="tw"><table>
+    <thead><tr><th>Bentuk Resistensi</th><th>Cara Duta Polisi Menutupnya</th></tr></thead>
+    <tbody>
+      <tr><td>"App ini anti-polisi"</td><td>Duta Polisi adalah polisi aktif yang membuktikan sebaliknya dengan reputasi mereka sendiri</td></tr>
+      <tr><td>"Rating tidak adil untuk kami"</td><td>Duta Polisi membuktikan bahwa polisi yang bekerja baik justru naik pangkat lebih cepat</td></tr>
+      <tr><td>"Warga tidak tahu tugas polisi"</td><td>Duta Polisi menjadi jembatan edukasi — menjelaskan keterbatasan dan konteks tugas polisi ke publik</td></tr>
+      <tr><td>Boikot internal dari rekan sejawat</td><td>Sulit memboikot rekan yang sudah jadi Duta Polisi Nasional dan mendapat apresiasi publik</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>18.3 Pertanyaan Strategis untuk Dialog Awal dengan Polri</h3>
+  <ol class="ol">
+    <li>"Apakah Polri tertarik dengan sistem yang bisa <em>membuktikan ke publik</em> bahwa polisi yang bekerja keras layak diapresiasi — bukan hanya berdasarkan senioritas?"</li>
+    <li>"Bagaimana jika ada alat yang membantu pimpinan melihat kinerja seluruh anggota secara realtime, sehingga tidak perlu menunggu skandal viral untuk tahu ada masalah?"</li>
+    <li>"Apakah Polri bersedia uji coba di 1 kota selama 3 bulan untuk membuktikan bahwa sistem ini menguntungkan institusi — dan kita evaluasi bersama hasilnya?"</li>
+    <li>"Polisi mana yang paling diuntungkan oleh sistem ini? Jawabnya: polisi yang sudah bekerja baik tapi tidak pernah mendapat pengakuan. Bolehkah kita coba bersama untuk memberi mereka pengakuan yang selayaknya?"</li>
+  </ol>
+</div>
+
+<!-- AKSESIBILITAS -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">♿</div><h2>Aksesibilitas & Inklusivitas</h2></div>
+  <p>Aplikasi ini hanya bermakna jika dapat digunakan oleh <strong>semua warga Indonesia</strong> — termasuk yang selama ini paling rentan.</p>
+  <div class="tw"><table>
+    <thead><tr><th>Kelompok</th><th>Fitur Khusus</th></tr></thead>
+    <tbody>
+      <tr><td>Tunanetra</td><td>Screen reader penuh (WCAG 2.1 AA), navigasi keyboard penuh, deskripsi audio untuk setiap elemen visual</td></tr>
+      <tr><td>Tunarungu / Tuli</td><td>Laporan via video bahasa isyarat yang diterjemahkan AI ke teks otomatis</td></tr>
+      <tr><td>Lansia</td><td>Mode kontras tinggi, ukuran font dapat dibesarkan, antarmuka disederhanakan</td></tr>
+      <tr><td>Buta huruf</td><td>Semua fitur tersedia via rekam suara — AI auto-transkrip ke teks laporan</td></tr>
+      <tr><td>Tanpa smartphone</td><td>Laporan via SMS ke nomor khusus (gratis) dengan format sederhana — lihat Bab 16.1</td></tr>
+      <tr><td>Semua pengguna</td><td>Bahasa Indonesia + 5 bahasa daerah utama: Jawa, Sunda, Batak, Bugis, Madura</td></tr>
+    </tbody>
+  </table></div>
+</div>
+
+<!-- LAMPIRAN -->
+<div class="sec">
+  <div class="sec-hd"><div class="sec-num">L</div><h2>Lampiran</h2></div>
+
+  <h3>A. Contoh Pesan untuk Influencer</h3>
+  <div class="box box-gold">
+    "Halo Kak [nama], saya punya konsep aplikasi bernama <strong>Report Polis</strong> — platform kolaborasi digital antara warga dan kepolisian. Bukan aplikasi 'lawan polisi' — justru sebaliknya: polisi yang sudah bekerja keras akhirnya dapat pengakuan yang selayaknya, dan warga punya saluran resmi yang aman untuk bersuara. Sistem ini sudah dirancang agar tidak bisa dimanipulasi pihak manapun, termasuk dari dalam Polri sendiri. Blueprint-nya sudah sangat lengkap. Boleh saya kirimkan? Menurut Kakak, apakah ini layak disampaikan ke publik luas?"
+  </div>
+
+  <h3>B. Ringkasan 1 Halaman (untuk media sosial)</h3>
+  <div class="box box-blue">
+    <strong>REPORT POLIS V5 — Jembatan Kepercayaan Warga & Kepolisian</strong><br><br>
+    ⭐ Rating per Polsek & Polres — pengaruh ke karier secara proporsional<br>
+    📍 Peta kantor polisi dengan jam operasional & status realtime<br>
+    🚨 Laporan Prioritas — SLA berdasarkan kapasitas wilayah (bukan flat rate yang tidak adil)<br>
+    🛡️ Hak klarifikasi, banding, dan perlindungan penuh untuk polisi<br>
+    ⚖️ Jalur hukum langsung — tombol LBH dan Komnas HAM dari dalam app<br>
+    🔧 Alat bantu kinerja: manajemen laporan, kalender tugas, statistik personal<br>
+    🤖 Anti-bot 5 lapis: liveness, device fingerprint, behavioral analysis, network, temporal<br>
+    🔒 Sistem 3 kunci + blockchain + protokol konsensus — tidak bisa dimanipulasi siapapun<br>
+    🌐 SMS Gateway gratis — 80 juta warga tanpa smartphone bisa lapor<br>
+    🏆 Program Duta Polisi — polisi terbaik jadi wajah app, bukan pengawasnya<br>
+    📈 Model bisnis berkelanjutan — tidak bergantung 100% pada APBN<br>
+    🗺️ Roadmap ekspansi: Report Jaksa, Report Hakim, Report BNN<br><br>
+    <strong>#ReportPolis — Kolaborasi untuk Indonesia yang Lebih Aman</strong>
+  </div>
+
+  <h3>C. Changelog Versi</h3>
+  <div class="changelog">
+    <div class="changelog-item">
+      <div class="changelog-ver">V2.0</div>
+      Versi awal — fokus pengawasan warga. Bobot 70/30, mudah ditolak Polri.
+    </div>
+    <div class="changelog-item">
+      <div class="changelog-ver">V3.0</div>
+      Tambah fitur moderasi dan blockchain. Masih terlalu "melawan" polisi.
+    </div>
+    <div class="changelog-item">
+      <div class="changelog-ver">V4.0</div>
+      Reframing ke kolaborasi. Tambah bab manfaat semua pihak, onboarding polisi, KPI, roadmap hukum, alat bantu kinerja, SLA dinamis. Masih ada 4 celah kritis.
+    </div>
+    <div class="changelog-item">
+      <div class="changelog-ver">V5.0 — FINAL</div>
+      Menutup semua celah V4: model bisnis, strategi resistensi, rubrik laporan, privasi anggota, anti-bot berlapis, Sunset Clause revisi, SLA per tier wilayah, gamifikasi anti-eksploitasi, Program Duta Polisi, jalur hukum terintegrasi, ekspansi multi-institusi, SMS Gateway spec, protokol konsensus data.
+    </div>
+  </div>
+</div>
+
+<!-- PENUTUP -->
+<div class="box box-green" style="border-radius:12px;padding:28px 32px;font-size:15px;margin-bottom:10px;">
+  <strong style="font-size:18px;display:block;margin-bottom:10px;color:#1A7A4A;">Penutup</strong>
+  <em>"Report Polis bukan tentang mengawasi polisi — melainkan tentang membangun kepercayaan. Kepercayaan yang dibangun dari data nyata, bukan asumsi. Dari kolaborasi, bukan konfrontasi. Dari penghargaan bagi yang berprestasi, dan cermin bagi yang perlu berkembang."</em>
+  <br><br>
+  Versi 5.0 adalah blueprint yang tidak hanya lengkap secara fitur — ia dirancang untuk bertahan menghadapi tekanan politik dari dalam maupun luar, berkelanjutan secara finansial tanpa bergantung pada satu sumber dana, dan dapat diadopsi tanpa mengorbankan keadilan bagi siapapun.
+  <br><br>
+  Karena kepolisian yang transparan adalah kepolisian yang dipercaya — dan kepolisian yang dipercaya adalah kepolisian yang kuat.
+</div>
+
+</div><!-- /wrap -->
+
+<div class="footer">
+  <div class="footer-logo">REPORT <em>POLIS</em></div>
+  <strong>Blueprint Resmi Versi Final 5.0</strong><br>
+  Dokumen ini bebas disebarluaskan tanpa perlu izin.<br>
+  Untuk pertanyaan atau kerja sama: [cantumkan email / akun media sosial]<br><br>
+  <span style="font-size:11px;opacity:0.6;">
+    V5.0 menutup semua celah V4: model bisnis jangka panjang · strategi resistensi internal Polri · rubrik laporan valid · privasi anggota PDPL-compliant · anti-bot 5 lapis · Sunset Clause revisi (identitas pelapor tidak pernah dirilis) · SLA per tier wilayah · gamifikasi anti-eksploitasi · Program Duta Polisi · jalur hukum terintegrasi LBH · roadmap ekspansi multi-institusi · spesifikasi SMS Gateway · protokol konsensus RAFT antar server
+  </span>
+</div>
+
+</body>
+</html>
+HTMLEOF
+echo "Done — $(wc -c < /mnt/user-data/outputs/blueprint-report-polis-v5-final.html) bytes"
+Keluaran
+
+Done — 65536 bytes
+<script>
+
+</script>
+</body>
+</html>
